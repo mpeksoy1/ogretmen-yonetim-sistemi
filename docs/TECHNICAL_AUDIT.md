@@ -50,11 +50,11 @@ Canlı ayarlara, Worker koduna, D1 verilerine veya dağıtıma müdahale edilmed
   - `4f1aec2` — ürün gereksinimleri ve yol haritası
   - `4facd15` — ilk teknik denetim
   - `56dc366` — canlı Cloudflare/D1 bulgularıyla denetim güncellemesi
-- Henüz 1.0.11 uygulama kaynakları, Worker kodu, statik varlıklar veya migration dosyaları GitHub'a aktarılmadı. Bu nedenle depo henüz dağıtılabilir uygulama deposu değildir.
+- 1.0.11 D1 migration dosyaları `app/migrations/0001_init.sql` ve `0002_encryption_salt.sql` GitHub'a aktarıldı. Worker kodu, statik HTML/varlıklar, `wrangler.toml` ve paket dosyası henüz aktarılmadı. Bu nedenle depo henüz dağıtılabilir uygulama deposu değildir.
 
 ## Açık güvenlik ve yayın engelleri
 
-1. 1.0.11 kaynaklarını GitHub'a aktar; secret, token ve kişisel veri taraması yap.
+1. 1.0.11 Worker ve PWA kaynaklarını GitHub'a aktar; secret, token ve kişisel veri taraması yap.
 2. D1 yedeğini al; migration geçmişini doğrula. `encryption_salt` kolonu canlı şemada bulunduğundan `0002` migration'ını körlemesine tekrar çalıştırma.
 3. 1.0.11'i canlı Worker'a doğrudan dağıtma. Önce ayrı test Worker ve test D1 ortamı oluştur.
 4. `/api/health`, kayıt/giriş/çıkış, oturum iptali, yetkisiz erişim, şifreli sync ve yanlış şifre senaryolarını test et.
