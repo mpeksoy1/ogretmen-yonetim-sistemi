@@ -31,6 +31,12 @@ Canlı Cloudflare Worker ve D1 kaynakları ayrıca denetlenmeli; uygulamanın me
 6. Tamamlanmamış özellikleri çalışıyor gibi gösterme; sınırlamaları arayüzde belirt.
 7. Hiçbir güvenlik veya mevzuat uygunluğu mutlak garanti olarak sunulmaz.
 
+## Kaynak sürümü
+
+Ana aday sürüm 25 Aralık 2026 tarihli 1.0.11 kaynak paketidir. Paket; Worker API, PWA arayüzü, PWA varlıkları, D1 migration dosyaları ve yerel güvenlik test raporunu içerir. Bu Git deposuna ilk olarak dokümantasyon ve D1 migration dosyaları aktarılmıştır; Worker ve arayüz kaynakları henüz tamamıyla aktarılmadığı için depo şu anda tek başına dağıtıma hazır değildir. Canlı Cloudflare Worker'a değişiklik gönderilmemiştir.
+
+Canlı veritabanında `users.encryption_salt` alanı zaten gözlendi. `0002_encryption_salt.sql` migration dosyası kaynak kontrolü içindir; migration geçmişi ve şema doğrulanmadan canlıda tekrar çalıştırılmamalıdır.
+
 ## Belgeler
 
 - [Ürün gereksinimleri ve geliştirme planı](docs/PRODUCT_REQUIREMENTS.md)
