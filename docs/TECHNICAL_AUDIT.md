@@ -1,51 +1,70 @@
-# Teknik Denetim — Başlangıç Bulguları
+# Teknik Denetim — 1.0.11 Kaynak Tabanı
 
-Denetim tarihi: 25 Aralık 2026
-Depo: `mpeksoy1/ogretmen-yonetim-sistemi`
-Ana dal: `main`
+Denetim tarihi: 25 Aralık 2026  
+Depo: `mpeksoy1/ogretmen-yonetim-sistemi`  
+Dal: `main`
 
-## Kaynak envanteri
+## Kaynak sürümü kararı
 
-- En son bulunan prototip: `ogretmen-yonetim-index.html`, 15 Aralık 2026 tarihli, 536,691 bayt.
-- Prototipte 34 ana bölüm/ekran kimliği tespit edildi: ana sayfa, günlük plan, yıllık plan, program, öğrenciler, değerlendirme, gelişim, sınıf, farklılaştırma, Maarif, portfolyo, öğrenci içgörüleri, sosyal gelişim, veli görüşmeleri, müdahale planları, büyüme raporu, analiz, raporlar, otomasyon, görevler, bulut eşitleme, AI asistanı, ek ders, denetim, yazdırma, belgeler, görev/rol çalışmaları, takvim, kariyer, mevzuat, içe aktarma, öğretim kararları, sistem denetimi ve ayarlar.
-- Prototipin tek HTML içinde gömülü CSS/JavaScript kullandığı; harici script kaynağı bulunmadığı görüldü.
-- HTML'de `localStorage` tabanlı veri saklama ve dört `fetch` çağrısı bulundu. Dört çağrı `/api/health`, `/api/assistant`, `/api/document-analysis` ve ortak API isteği yardımcı işlevi üzerinden gidiyor. Bu, tek başına bulut eşitlemesinin veya kimlik doğrulamanın uçtan uca çalıştığını kanıtlamaz.
-- Gömülü iki JavaScript bloğu Node.js sözdizimi denetiminden hatasız geçti (`node --check`). Bu yalnızca sözdizimini doğrular; tarayıcı davranışı, API ve iş kuralları için otomatik testlerin yerini tutmaz.
-- `manifest.webmanifest` ve `apple-touch-icon.png` referansları var; dosyaların canlı dağıtımda gerçekten sunulduğu ayrıca kontrol edilmeli.
-- Prototipte yerel veritabanı anahtarı `ogretmen_mvp_02`.
+Ana geliştirme tabanı olarak 25 Aralık 2026 tarihli **Öğretmen Yönetim Sistemi 1.0.11 Kaynak ve Denetim** paketi seçildi. Bu paket; Cloudflare Worker API'sini, statik PWA arayüzünü, iki D1 migration dosyasını ve istemci tarafında AES-256-GCM şifreli eşitleme akışını birlikte içeriyor.
 
-## GitHub durumu
+Paket içindeki temel dosyalar:
+- `app/src/index.js` — Worker API (19,923 bayt)
+- `app/public/index.html` — 1.0.11 arayüzü (541,537 bayt)
+- `app/public/manifest.webmanifest`, `app/public/sw.js` — PWA tanımları ve service worker
+- `app/migrations/0001_init.sql`, `0002_encryption_salt.sql` — D1 şeması
+- `app/wrangler.toml`, `app/package.json` — dağıtım ve proje yapılandırması
+- `app/README_KURULUM_TR.md`, `app/SECURITY_TEST_REPORT_TR.md` — kurulum ve yerel test notları
 
-- Doğru hesap doğrulandı: `mpeksoy1`.
+1.0.9 arayüzü ve 1.0.10 Deneme8 uyumlu kaynakları pakette `reference/` altında tarihsel karşılaştırma amacıyla tutuluyor. Bunlar ana sürüm yerine geçirilmemelidir.
+
+## Kaynak doğrulama
+
+- 1.0.11 Worker `src/index.js`: `node --check` başarılı.
+- HTML içindeki iki satır içi JavaScript bloğu: `node --check` başarılı.
+- İki D1 migration dosyası boş SQLite veritabanında sıralı uygulandı.
+- PWA manifest JSON olarak ayrıştırıldı.
+- ZIP bütünlüğü ve SHA-256 manifesti doğrulandı.
+- 1.0.11 HTML SHA-256: `928727999ed1929bc054fa2a604e70dc655a14b23181e3bb0eaae976a4eeab1a`.
+- 1.0.10/1.0.9 referans HTML SHA-256: `3e8151e309723c2ada706cebe2ff9718c5b5547f12730f9cc94f04f7496b1a05`. Dolayısıyla iki arayüz birebir aynı değildir; eski uyumluluk notundaki eşitlik iddiası doğru değildir.
+
+Bu testler statik/yerel doğrulamalardır; canlı Cloudflare veya gerçek iPhone uçtan uca testi değildir.
+
+## Canlı Cloudflare — salt okunur bulgular
+
+25 Aralık 2026'da Cloudflare API üzerinden:
+- `ogretmen-yonetim-ai` ana Worker'ı ve `deneme8` ön yüz Worker'ı incelendi.
+- Ana Worker'ın `AI` ve `DB` kaynak binding'leri ile `deneme8` Worker'ına `DENEME8` service binding'i doğrulandı.
+- Ana Worker'ın canlı dağıtımının 15 Aralık 2026 sürümü olduğu; `deneme8` dağıtımının 4 Aralık 2026 sürümü olduğu görüldü.
+- D1'de `users`, `sessions`, `password_resets`, `user_data` ve `api_events` tabloları; `users.encryption_salt` kolonu bulundu.
+- D1 incelemesi şema metaverisiyle sınırlı kaldı; kullanıcı kayıtları veya öğrenci verileri okunmadı.
+
+Canlı ayarlara, Worker koduna, D1 verilerine veya dağıtıma müdahale edilmedi.
+
+## GitHub aktarım durumu
+
+- GitHub hesabı: `mpeksoy1`.
 - Depo: `mpeksoy1/ogretmen-yonetim-sistemi`.
-- Varsayılan dal: `main`.
-- Hesabın depo yetkileri: admin/maintain/push.
-- Depo bağlantı öncesinde boştu; ilk README commit'i oluşturuldu.
-- İlk commit: `9722bc4db6ac7707b527bf1e8348631f9d501f84`.
-- Bu ilk commit henüz prototip HTML dosyasını, Worker kaynak kodunu veya D1 migration'larını içermiyor.
+- İlk dokümantasyon commit'leri başarıyla oluşturuldu:
+  - `9722bc4` — başlangıç README
+  - `4f1aec2` — ürün gereksinimleri ve yol haritası
+  - `4facd15` — ilk teknik denetim
+  - `56dc366` — canlı Cloudflare/D1 bulgularıyla denetim güncellemesi
+- Henüz 1.0.11 uygulama kaynakları, Worker kodu, statik varlıklar veya migration dosyaları GitHub'a aktarılmadı. Bu nedenle depo henüz dağıtılabilir uygulama deposu değildir.
 
-## Bilinen canlı altyapı geçmişi
+## Açık güvenlik ve yayın engelleri
 
-Önceki çalışma kaydında:
-- `ogretmen-yonetim-ai` Worker ana API/ön uç proxy olarak kullanılıyordu.
-- `DENEME8` binding'i `deneme8` statik ön uç Worker'ına bağlıydı.
-- D1 veritabanı `ogretmen-yonetim-db`, binding `DB`.
-- 15 Aralık 2026'da iCloud test uç noktası korumalı POST akışına dönüştürülerek deploy edilmişti (deployment `0bc396fa-5e10-40ca-b833-706f269d5451`). Bu kayıt, bugünkü canlı durumun ayrıca okunup doğrulanması gerektiği anlamına gelir.
-
-## İlk riskler / doğrulanması gerekenler
-
-1. **Kaynak kodu dağılımı:** prototip HTML'nin (536 KB) ve Worker kaynaklarının GitHub'a aktarılması, Cloudflare'daki gerçek kaynakla birebir karşılaştırılması. Şu an GitHub'da yalnızca dokümantasyon commit edildi.
-2. **Veri kalıcılığı:** prototipte yerel `localStorage` var; D1'de kullanıcı başına `user_data` kaydı da var. Ön uçtaki `cloudCheck`/eşitleme akışının D1'e gerçekten yazıp yazmadığı ve çevrimdışı/çakışma davranışı uçtan uca test edilmeli.
-3. **Kimlik doğrulama:** uygulama oturumunun gerçek kullanıcıyı nasıl doğruladığı, cookie/token güvenliği ve API yetkilendirmesi incelenmeli.
-4. **Gizlilik:** öğrenci/veli verileri, sağlık notları, yedekler ve loglar için erişim ve saklama sınırları.
-5. **PWA:** manifest, service worker, offline cache, güncelleme ve iOS davranışı.
-6. **Belge üretimi:** Türkçe karakter, A4 sayfa taşması, çok sayfalı tablolar, imza alanları ve yazdırma önizlemesi.
-7. **Mevzuat içeriği:** program ve zorunluluklar için kaynak, sürüm ve erişim tarihi.
-8. **Dağıtım güvenliği:** test/üretim ayrımı, secrets yönetimi, geri alma planı ve deploy öncesi testler.
+1. 1.0.11 kaynaklarını GitHub'a aktar; secret, token ve kişisel veri taraması yap.
+2. D1 yedeğini al; migration geçmişini doğrula. `encryption_salt` kolonu canlı şemada bulunduğundan `0002` migration'ını körlemesine tekrar çalıştırma.
+3. 1.0.11'i canlı Worker'a doğrudan dağıtma. Önce ayrı test Worker ve test D1 ortamı oluştur.
+4. `/api/health`, kayıt/giriş/çıkış, oturum iptali, yetkisiz erişim, şifreli sync ve yanlış şifre senaryolarını test et.
+5. Gerçek iPhone Safari/PWA, cache, çevrimdışı ve geri yükleme testlerini tamamla.
+6. Parola sıfırlama, MFA, dağıtık IP rate-limit, bağımsız penetrasyon testi ve KVKK değerlendirmesi tamamlanmadı.
+7. Gerçek öğrenci/veli verileriyle kullanım için onay verilmiş değildir; geliştirme testlerinde sentetik veri kullan.
 
 ## Değişiklik güvenliği
 
-- Bu denetim commit'i canlı Cloudflare ortamını değiştirmez.
-- Üretim veritabanı silinmez veya yeniden oluşturulmaz.
-- Secret değerleri kaynak koda, loglara veya GitHub'a yazılmaz.
-- Kaynak dosyası aktarılmadan ve Worker/D1 envanteri tamamlanmadan canlı dağıtım yapılmaz.
+- Canlı dağıtım yapılmadı.
+- Üretim D1 verisi değiştirilmedi veya silinmedi.
+- Secret değerleri GitHub'a yazılmadı.
+- 1.0.11, test ortamında doğrulanması gereken aday kaynak sürümüdür; üretime hazır/güvenlik sertifikalı olarak tanımlanamaz.
