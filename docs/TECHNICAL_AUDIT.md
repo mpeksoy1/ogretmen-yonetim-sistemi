@@ -9,7 +9,8 @@ Ana dal: `main`
 - En son bulunan prototip: `ogretmen-yonetim-index.html`, 15 Aralık 2026 tarihli, 536,691 bayt.
 - Prototipte 34 ana bölüm/ekran kimliği tespit edildi: ana sayfa, günlük plan, yıllık plan, program, öğrenciler, değerlendirme, gelişim, sınıf, farklılaştırma, Maarif, portfolyo, öğrenci içgörüleri, sosyal gelişim, veli görüşmeleri, müdahale planları, büyüme raporu, analiz, raporlar, otomasyon, görevler, bulut eşitleme, AI asistanı, ek ders, denetim, yazdırma, belgeler, görev/rol çalışmaları, takvim, kariyer, mevzuat, içe aktarma, öğretim kararları, sistem denetimi ve ayarlar.
 - Prototipin tek HTML içinde gömülü CSS/JavaScript kullandığı; harici script kaynağı bulunmadığı görüldü.
-- HTML'de `localStorage` tabanlı veri saklama ve dört `fetch` çağrısı bulundu. Bu, tek başına bulut eşitlemesinin veya kimlik doğrulamanın uçtan uca çalıştığını kanıtlamaz.
+- HTML'de `localStorage` tabanlı veri saklama ve dört `fetch` çağrısı bulundu. Dört çağrı `/api/health`, `/api/assistant`, `/api/document-analysis` ve ortak API isteği yardımcı işlevi üzerinden gidiyor. Bu, tek başına bulut eşitlemesinin veya kimlik doğrulamanın uçtan uca çalıştığını kanıtlamaz.
+- Gömülü iki JavaScript bloğu Node.js sözdizimi denetiminden hatasız geçti (`node --check`). Bu yalnızca sözdizimini doğrular; tarayıcı davranışı, API ve iş kuralları için otomatik testlerin yerini tutmaz.
 - `manifest.webmanifest` ve `apple-touch-icon.png` referansları var; dosyaların canlı dağıtımda gerçekten sunulduğu ayrıca kontrol edilmeli.
 - Prototipte yerel veritabanı anahtarı `ogretmen_mvp_02`.
 
@@ -33,8 +34,8 @@ Ana dal: `main`
 
 ## İlk riskler / doğrulanması gerekenler
 
-1. **Kaynak kodu dağılımı:** prototip HTML'nin GitHub'a aktarılması ve Cloudflare'daki gerçek kaynakla birebir karşılaştırılması.
-2. **Veri kalıcılığı:** yalnızca localStorage varsa cihaz/tarayıcı değişiminde veri kaybı riski; bulut eşitleme ekranı ile gerçek API davranışı ayrıştırılmalı.
+1. **Kaynak kodu dağılımı:** prototip HTML'nin (536 KB) ve Worker kaynaklarının GitHub'a aktarılması, Cloudflare'daki gerçek kaynakla birebir karşılaştırılması. Şu an GitHub'da yalnızca dokümantasyon commit edildi.
+2. **Veri kalıcılığı:** prototipte yerel `localStorage` var; D1'de kullanıcı başına `user_data` kaydı da var. Ön uçtaki `cloudCheck`/eşitleme akışının D1'e gerçekten yazıp yazmadığı ve çevrimdışı/çakışma davranışı uçtan uca test edilmeli.
 3. **Kimlik doğrulama:** uygulama oturumunun gerçek kullanıcıyı nasıl doğruladığı, cookie/token güvenliği ve API yetkilendirmesi incelenmeli.
 4. **Gizlilik:** öğrenci/veli verileri, sağlık notları, yedekler ve loglar için erişim ve saklama sınırları.
 5. **PWA:** manifest, service worker, offline cache, güncelleme ve iOS davranışı.
