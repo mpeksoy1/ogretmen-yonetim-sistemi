@@ -1,0 +1,12 @@
+{
+  "name": "ogretmen-yonetim-ai-worker-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check src/index.js",
+    "deploy": "wrangler deploy",
+    "db:migrate:remote": "wrangler d1 migrations apply ogretmen-yonetim-db-test --remote"
+  },
+  "devDependencies": {"wrangler": "^4.0.0"},
+  "version": "1.0.11-test"
+}
